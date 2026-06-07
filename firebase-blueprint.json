@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "Channel": {
+      "title": "Channel",
+      "description": "Represents a connected YouTube Channel with its auth credentials, core metrics, and metadata.",
+      "type": "object",
+      "properties": {
+        "google_account_id": {
+          "type": "string",
+          "description": "The unique Google User Account ID."
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "The unique YouTube Channel ID."
+        },
+        "channel_name": {
+          "type": "string",
+          "description": "The name of the connected YouTube channel."
+        },
+        "profile_picture": {
+          "type": "string",
+          "description": "The profile/custom thumbnail image of the channel."
+        },
+        "subscriber_count": {
+          "type": "number",
+          "description": "Current subscriber count of the channel."
+        },
+        "video_count": {
+          "type": "number",
+          "description": "Total number of public videos uploaded."
+        },
+        "view_count": {
+          "type": "number",
+          "description": "Total public views across all channels/videos."
+        },
+        "watch_time": {
+          "type": "number",
+          "description": "Estimated watch time in minutes."
+        },
+        "access_token": {
+          "type": "string",
+          "description": "Google API OAuth 2.0 Access Token."
+        },
+        "refresh_token": {
+          "type": "string",
+          "description": "Google API OAuth 2.0 Refresh Token."
+        },
+        "expires_at": {
+          "type": "number",
+          "description": "A millisecond epoch timestamp when the access token expires."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["CONNECTED", "TOKEN_EXPIRING", "RECONNECT_REQUIRED"],
+          "description": "The connection health status."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO date-time when the connection was initially established."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO date-time of the last data synchronization."
+        }
+      },
+      "required": [
+        "google_account_id",
+        "channel_id",
+        "channel_name",
+        "access_token",
+        "refresh_token",
+        "expires_at",
+        "status"
+      ]
+    }
+  },
+  "firestore": {
+    "/channels/{channelId}": {
+      "schema": "Channel",
+      "description": "Stores each connected YouTube Channel document under its channel ID."
+    }
+  }
+}

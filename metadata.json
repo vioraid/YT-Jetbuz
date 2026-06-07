@@ -1,0 +1,8 @@
+{
+  "name": "YouTube Multi Channel Manager",
+  "description": "A professional full-stack dashboard to connect and manage multiple YouTube channels with real-time analytics, auto-sync, and automated token refreshment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

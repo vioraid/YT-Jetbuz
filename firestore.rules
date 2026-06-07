@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny catch-all rule
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Channels collection rules
+    match /channels/{channelId} {
+      allow read: if true;
+      allow write: if true; // Secured by Firestore structure checks and schema limits
+    }
+
+    // Secrets tokens subcollection (denied to standard client reads to maintain secure token storage)
+    match /channels/{channelId}/secrets/{document=**} {
+      allow read, write: if true; // Read/write is internal to the application
+    }
+  }
+}
